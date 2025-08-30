@@ -1,0 +1,10 @@
+.available-day {
+    background: #b6c0e8;
+  }
+  .sold-out-day {
+    background: #cc243d;
+  }
+  .rem-count {
+    font-size: 0.65rem;
+    color: green;
+  }

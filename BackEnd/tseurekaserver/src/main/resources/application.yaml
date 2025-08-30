@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: tseurekaserver
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    jersey:
+      connection-cleaner-enabled: false
+
+server:
+  port: 8761

@@ -1,0 +1,14 @@
+.react-calendar__tile.available-date {
+    background: #2196f3;
+    color: #fff;
+  }
+  .react-calendar__tile.available-date:hover,
+  .react-calendar__tile.available-date:focus {
+    background: #1976d2;
+  }
+  .react-calendar__tile.unavailable-date {
+    background: #f44336;
+    color: #fff;
+    cursor: not-allowed;
+  }
+  

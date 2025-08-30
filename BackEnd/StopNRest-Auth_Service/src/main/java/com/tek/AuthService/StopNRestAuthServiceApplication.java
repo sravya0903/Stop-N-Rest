@@ -1,0 +1,13 @@
+package com.tek.AuthService;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class StopNRestAuthServiceApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(StopNRestAuthServiceApplication.class, args);
+	}
+
+}

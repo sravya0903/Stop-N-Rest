@@ -1,0 +1,86 @@
+version: "3.9"
+
+services:
+# ────────────── DATABASE ──────────────
+  mysql:
+    image: mysql:8.4
+    container_name: mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: Pass@123
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./backend/db/init:/docker-entrypoint-initdb.d
+    ports:
+      - "3307:3306"          # host-side access on 3307
+    networks: [ app-net ]
+
+# ────────────── EUREKA SERVER (optional) ──────────────
+  eureka-server:
+    build:
+      context: ./BackEnd/tseurekaserver      # adjust if different
+    image: tseurekaserver
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    networks: [ app-net ]
+
+# ────────────── SPRING MICROSERVICES ──────────────
+  auth-service:
+    build: { context: ./BackEnd/StopNRest-Auth_Service }
+    image: stopnrest-auth-service
+    container_name: auth-service
+    depends_on: [ mysql, eureka-server ]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/StopNRestDB
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: Pass@123
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+    ports: [ "8081:8081" ]
+    networks: [ app-net ]
+
+  hotel-service:
+    build: { context: ./BackEnd/StopNRest-Hotel_Service }
+    image: stopnrest-hotel-service
+    container_name: hotel-service
+    depends_on: [ mysql, eureka-server ]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/hotel_service_db
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: Pass@123
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+    ports: [ "8082:8082" ]
+    networks: [ app-net ]
+
+  booking-service:
+    build: { context: ./BackEnd/StopNRest-Bookings_Service }   # verify folder name
+    image: stopnrest-booking-service
+    container_name: booking-service
+    depends_on: [ mysql, eureka-server ]
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/BookingsDB
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: Pass@123
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka
+    ports: [ "8083:8083" ]
+    networks: [ app-net ]
+
+# ────────────── REACT FRONTEND ──────────────
+  frontend:
+    build: { context: ./FrontEnd/stop-n-rest }
+    image: stopnrest-frontend
+    container_name: frontend
+    depends_on:
+      - auth-service
+      - hotel-service
+      - booking-service
+    ports: [ "3000:80" ]
+    networks: [ app-net ]
+
+# ────────────── VOLUMES & NETWORK ──────────────
+volumes:
+  mysql-data:
+
+networks:
+  app-net:
+    driver: bridge

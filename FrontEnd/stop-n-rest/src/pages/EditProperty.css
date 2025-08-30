@@ -1,0 +1,129 @@
+
+.custom-appbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+
+.edit-property-container {
+  padding-top: 20px;
+  background: #f5f7fa;
+  min-height: 100vh;
+}
+
+
+.edit-form-wrapper {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 60px;
+  padding: 20px 40px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow:
+    0 10px 24px -4px rgba(26, 35, 126, 0.45),
+    0 18px 48px -8px rgba(26, 35, 126, 0.30);
+}
+
+
+.grid-two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; row-gap: 18px; }
+.full-span { grid-column: 1 / -1; }
+
+.left-pane, .right-pane { display: flex; flex-direction: column; gap: 16px; }
+
+
+.edit-title { text-align: center; font-size: 2rem; color: #1a237e; margin: 0 0 12px; font-weight: 700; }
+
+
+.edit-form-wrapper label {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin: 4px 0 6px;
+  color: #333;
+}
+
+.edit-form-wrapper input, .edit-form-wrapper textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid #c9c9c9;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 1px 2px 4px rgba(0,0,0,0.05);
+  transition: border .2s, box-shadow .2s;
+  box-sizing: border-box;
+}
+.edit-form-wrapper input:focus, .edit-form-wrapper textarea:focus {
+  outline: none; border-color: #1a237e; box-shadow: 0 0 6px rgba(26,35,126,0.25);
+}
+textarea { resize: vertical; }
+
+
+.hotel-image-preview, .room-image-preview {
+  max-width: 280px; max-height: 160px; border: 1px solid #ddd; border-radius: 10px; object-fit: cover;
+}
+
+
+.edit-room {
+  background: #fafafa;
+  padding: 18px;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  box-shadow: inset 0 0 5px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+.add-room-btn, .save-button, .remove-room-btn {
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .25s;
+}
+
+
+.add-room-btn, .save-button {
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  color: #fff;
+  background: #1a237e;
+}
+.add-room-btn:hover, .save-button:hover { background: #0f165c; }
+
+
+.remove-room-btn {
+  align-self: flex-end;
+  margin-top: 6px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  color: #fff;
+  background: #e53e3e;
+}
+.remove-room-btn:hover { background: #c53030; }
+
+
+.add-room-btn { align-self: flex-end; } 
+.save-button  {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  width: fit-content;
+  grid-column: 1 / -1;     
+  justify-self: center;    
+  align-self: center;      
+  margin-top: 20px;        
+}
+
+
+@media (max-width: 700px) {
+  .grid-two { grid-template-columns: 1fr; padding: 16px 24px; }
+  .add-room-btn { align-self: flex-start; }
+}
